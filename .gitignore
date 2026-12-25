@@ -1,1 +1,16 @@
-src/__pycache__/
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs
+logs/*.log
+
+# Generated data
+data/processed/
+
+# Trained models
+models/*.pkl
+
+# Environment variables
+.env
