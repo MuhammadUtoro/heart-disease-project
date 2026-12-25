@@ -2,7 +2,7 @@
 # %%
 import pandas as pd
 import logging
-from extract import extract_data
+from src.extract import extract_data
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +38,7 @@ def transform_data(df):
     logger.info('Column names are unique')
 
   logger.info(
-    f'Transformation completed!',
+    f'Transformation completed!'
     f'Rows: {df.shape[0]}, Columns: {df.shape[1]}'
   )
 
