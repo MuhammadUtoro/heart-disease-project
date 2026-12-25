@@ -12,7 +12,7 @@ def extract_data(filepath, filename):
     logger.info(f'Starting extraction: {file}')
     df = pd.read_csv(file)
     logger.info(
-      f"Extraction successful!, "
+      f"Extraction successful!"
       f"Rows: {df.shape[0]}, Columns: {df.shape[1]}"
     )
     return df
