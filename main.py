@@ -1,8 +1,8 @@
 ## Main module to orchestrate
 import logging
-from src.extract import extract_data
-from src.transform import transform_data
-from src.load import load_data
+from src.etl.extract import extract_data
+from src.etl.transform import transform_data
+from src.etl.load import load_data
 
 logging.basicConfig(
   level=logging.INFO,
@@ -25,7 +25,7 @@ def main():
 
   ## Load data
   filepath = 'data/processed/'
-  filename = 'cleaned_dataset'
+  filename = 'cleaned_dataset.csv'
   load_data(transformed_df, filepath, filename)
 
 if __name__ == '__main__':

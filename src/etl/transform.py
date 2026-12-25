@@ -2,7 +2,7 @@
 # %%
 import pandas as pd
 import logging
-from src.extract import extract_data
+from src.etl.extract import extract_data
 
 logger = logging.getLogger(__name__)
 
