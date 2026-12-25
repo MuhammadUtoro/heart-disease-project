@@ -1,0 +1,8 @@
+2026-12-25 16:30:55,876 - src.extract - INFO - Starting extraction: data/raw/heart_disease_dataset.csv
+2026-12-25 16:30:55,892 - src.extract - INFO - Extraction successful!Rows: 1000, Columns: 16
+2026-12-25 16:30:55,892 - src.transform - INFO - Starting data transformation
+2026-12-25 16:30:55,900 - src.transform - INFO - Duplicates removed: 0
+2026-12-25 16:30:55,902 - src.transform - WARNING - Missing values: 340
+2026-12-25 16:30:55,906 - src.transform - INFO - Column names are unique
+2026-12-25 16:30:55,906 - src.transform - INFO - Transformation completed!Rows: 1000, Columns: 16
+2026-12-25 16:30:55,914 - src.load - INFO - Data successfully saved to data/processed/cleaned_datasetRows: 1000, Columns: 16
