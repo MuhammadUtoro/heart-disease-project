@@ -8,23 +8,23 @@ techniques
 
 ### 1. Dataset Overview ###
 The dataset contains:
-    - 1000 samples
-    - 16 features
-    - 7 numerical features
-    - 5 categorical features
-    - 4 boolean features
-    - 1 target variables: heart_disease (boolean)
+- 1000 samples
+- 16 features
+- 7 numerical features
+- 5 categorical features
+- 4 boolean features
+- 1 target variables: heart_disease (boolean)
 ### 2. Data Quality Assessment ###
 The initial data inspection identified:
-    - 340 (34%) missing values in alcohol_intake feature
+- 340 (34%) missing values in alcohol_intake feature
 
 ### 3. Univariate Analysis ###
 Univariate analysis was conducted to examine the individual distributions of
 the dataset's features.
 The following visualisation tools are used:
-    - histogram: to inspect numerical feature distributions
-    - countplots: to inspect categorical feature frequencies
-    - boxplots: to investigate numerical feature spread and potential outliers
+- histogram: to inspect numerical feature distributions
+- countplots: to inspect categorical feature frequencies
+- boxplots: to investigate numerical feature spread and potential outliers
 
 ### 4. Bivariate and Multivariate Analysis ###
 Bivariate analysis was performed using scatterplot to explore relationships
