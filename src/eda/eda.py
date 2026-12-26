@@ -79,3 +79,32 @@ for col in numerical_feats:
   plt.tight_layout()
   plt.show()
 # %%
+## Bivariate Analysis
+## Scatterplot
+plt.figure(figsize=(8,6))
+sns.scatterplot(
+  data=df,
+  x='cholesterol',
+  y='exercise_hours',
+  hue='heart_disease'
+)
+plt.title('Scatterplot Age vs Cholesterol')
+plt.show()
+# %%
+## Multivariate Analysis
+## Pairplot
+plt.figure(figsize=(16,12))
+sns.pairplot(data=df, hue='heart_disease')
+plt.show()
+# %%
+plt.figure(figsize=(8,6))
+sns.histplot(data=df, x='age', kde=True, bins=5)
+plt.title('Distribution for Age - 20 bins')
+plt.tight_layout()
+plt.show()
+# %%
+plt.figure(figsize=(8,6))
+sns.boxplot(data=df, x='heart_rate')
+plt.tight_layout()
+plt.show()
+# %%
