@@ -41,7 +41,8 @@ def tune_model_lr(base_model, X_train, y_train):
 
   scoring = {
     'recall': 'recall',
-    'f1': 'f1'
+    'f1': 'f1',
+    'precision': 'precision'
   }
 
   gridCV = GridSearchCV(
@@ -51,13 +52,14 @@ def tune_model_lr(base_model, X_train, y_train):
     refit='f1',
     cv=3,
     return_train_score=True,
-    n_jobs=-1
+    n_jobs=1,
+    error_score='raise'
   )
 
   gridCV.fit(X_train, y_train)
   return gridCV
 
-def train_model_linear_SVC(preprocessor, X_train, y_train):
+def train_linear_svc_baseline(preprocessor, X_train, y_train):
   lin_svc_baseline = Pipeline(steps=[
     ('preprocessor', preprocessor),
     ('lin_svc', LinearSVC(
@@ -74,7 +76,7 @@ def train_model_linear_SVC(preprocessor, X_train, y_train):
 
 def tune_model_lin_svc(base_model, X_train, y_train):
   grid_search = [
-    {'lin_svc__loss': ['square_hinge', 'hinge']},
+    {'lin_svc__loss': ['squared_hinge', 'hinge']},
     {'lin_svc__C': [1, 10, 50, 100]},
     {'lin_svc__max_iter': [100, 1000]},
     {'lin_svc__class_weight': ['balanced']}
@@ -82,7 +84,8 @@ def tune_model_lin_svc(base_model, X_train, y_train):
 
   scoring = {
     'recall': 'recall',
-    'f1': 'f1'
+    'f1': 'f1',
+    'precision': 'precision'
   }
 
   gridCV = GridSearchCV(
@@ -92,7 +95,7 @@ def tune_model_lin_svc(base_model, X_train, y_train):
     refit='f1',
     cv=3,
     return_train_score=True,
-    n_jobs=-1
+    n_jobs=1
   )
 
   gridCV.fit(X_train, y_train)
