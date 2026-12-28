@@ -28,8 +28,8 @@ def preprocessor():
     ('ohe', OneHotEncoder(handle_unknown='ignore'))
   ])
 
-  preprocessor = ColumnTransformer(transformers=[
+  prepro = ColumnTransformer(transformers=[
     ('numerical', numerical_pipeline, numerical_feats),
     ('categorical', categorical_pipeline, categorical_feats)
   ])
-  return preprocessor
+  return prepro
