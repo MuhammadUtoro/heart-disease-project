@@ -30,3 +30,12 @@ def evaluate_tuned_model(gridCV, X_test, y_test):
   results['best_cv_f1'] = gridCV.best_score_
 
   return results
+
+def save_model_evaluation(filepath, model_name, results):
+  with open(filepath, 'a', encoding='utf-8') as file:
+    file.write("\n" + "=" * 50 + "\n")
+    file.write(f'Model name: {model_name}\n')
+    file.write("=" * 50 + "\n")
+    for metric, value in results.items():
+      file.write(f'{metric.upper()}: \n')
+      file.write(f'{value}\n')
