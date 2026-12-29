@@ -6,7 +6,7 @@ from src.etl.transform import transform_data
 from src.etl.load import load_data
 from src.ml.features import preprocessor
 from src.ml.train import *
-from src.ml.evaluate import evaluate_model, evaluate_tuned_model
+from src.ml.evaluate import evaluate_model, evaluate_tuned_model, save_model_evaluation
 
 logging.basicConfig(
   level=logging.INFO,
@@ -58,7 +58,20 @@ def main():
 
   ## Evaluate Best Model - After Hyperparameter Tuning
   eval_best_lr = evaluate_tuned_model(lr_best, X_test, y_test)
-  eval_baseline_svc = evaluate_tuned_model(svc_best, X_test, y_test)
+  eval_best_svc = evaluate_tuned_model(svc_best, X_test, y_test)
+
+  ## Save model
+##  save_model_evaluation(
+ ##   'reports/model_evaluation.txt',
+  ##  'Logistic Regression Baseline',
+   ## eval_baseline_lr
+  ##)
+
+  save_model_evaluation(
+    'reports/model_evaluation.txt',
+    'SVC Best Model',
+    eval_best_svc
+  )
 
 if __name__ == '__main__':
   main()
