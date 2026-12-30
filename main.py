@@ -40,7 +40,7 @@ def main():
   X, y = split_xy(df)
 
   ## Train-Test Split
-  X_test, X_train, y_test, y_train = split_traintest(X, y, test_size=0.2, random_state=42)
+  X_train, X_test, y_train, y_test = split_traintest(X, y)
 
   ## Logistic Regression Model
   lr_baseline = train_logistic_regression_baseline(prepro, X_train, y_train)
@@ -61,11 +61,23 @@ def main():
   eval_best_svc = evaluate_tuned_model(svc_best, X_test, y_test)
 
   ## Save model
-##  save_model_evaluation(
- ##   'reports/model_evaluation.txt',
-  ##  'Logistic Regression Baseline',
-   ## eval_baseline_lr
-  ##)
+  save_model_evaluation(
+  'reports/model_evaluation.txt',
+  'Logistic Regression Baseline Model',
+  eval_baseline_lr
+  )
+
+  save_model_evaluation(
+    'reports/model_evaluation.txt',
+    'Logistic Regression Best Model',
+    eval_best_lr
+  )
+
+  save_model_evaluation(
+    'reports/model_evaluation.txt',
+    'SVC Baseline Model',
+    eval_baseline_svc
+  )
 
   save_model_evaluation(
     'reports/model_evaluation.txt',
